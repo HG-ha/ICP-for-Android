@@ -2,6 +2,10 @@
 
 在 Android 上使用 python 运行原生 UI + ONNX 推理
 
+## 下载
+
+📦 [APK 下载](https://github.com/HG-ha/ICP-for-Android/releases/latest)
+
 ## 项目目的
 
 验证以下技术方案在 Android 平台的可行性：
