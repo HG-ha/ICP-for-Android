@@ -86,13 +86,6 @@ briefcase create android
 briefcase build android
 ```
 
-## 限制与注意事项
-
-1. **ONNX 推理必须在主线程** - Android Java API 通过 Chaquopy 调用，不支持 Python 线程池
-2. **无法使用 OpenCV** - Android 上没有预编译的 cv2，需用 NumPy 替代
-3. **APK 体积较大** - 包含 Python 解释器 + 依赖库，约 200MB+
-4. **首次启动较慢** - 需要初始化 Python 环境
-
 ## 技术栈
 
 - [BeeWare](https://beeware.org/) - Python 原生应用框架
