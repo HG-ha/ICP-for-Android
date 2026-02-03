@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+
+# Briefcase 构建
+build/
+dist/
+*.apk
+
+# Cython 编译产物
+*.c
+*.html
+*.cpython-*.so
+
+# 日志
+logs/
+*.log
+
+# 虚拟环境
+.venv/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# 测试
+.pytest_cache/
+.coverage
+htmlcov/
+

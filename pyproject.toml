@@ -1,0 +1,189 @@
+# ICP备案查询 Toga App - Briefcase 配置文件
+# 用于构建跨平台应用（Android、iOS、Windows、macOS、Linux）
+
+[build-system]
+requires = ["briefcase"]
+
+[tool.briefcase]
+project_name = "ICP备案查询"
+bundle = "org.example"
+version = "1.0.0"
+url = "https://example.org/icpquery"
+license.file = "LICENSE"
+author = "Developer"
+author_email = "developer@example.org"
+
+[tool.briefcase.app.app]
+formal_name = "ICP备案查询"
+description = "基于ONNX模型的ICP备案查询应用，支持验证码自动识别"
+long_description = """
+ICP备案查询应用
+
+功能特性：
+• 使用 ONNX 模型自动识别验证码
+• 支持查询网站域名、APP、小程序、快应用
+• 跨平台支持：Android、iOS、Windows、macOS、Linux
+
+模型说明：
+• ibig.onnx - YOLO 目标检测模型
+• isma.onnx - 相似度对比模型
+"""
+icon = "src/app/resources/icon"
+sources = [
+    "src/app",
+]
+test_sources = [
+    "tests",
+]
+
+requires = [
+    "toga-core>=0.4.0",
+    "httpx>=0.25.0",
+    "pillow>=10.0.0",
+    "pycryptodome>=3.19.0",
+]
+
+test_requires = [
+    "pytest",
+]
+
+# ===== 桌面平台配置 =====
+
+[tool.briefcase.app.app.macOS]
+universal_build = true
+requires = [
+    "toga-cocoa>=0.4.0",
+    "httpx>=0.25.0",
+    "pillow>=10.0.0",
+    "numpy>=1.24.0",
+    "opencv-python>=4.8.0",
+    "onnxruntime>=1.16.0",
+    "pycryptodome>=3.19.0",
+]
+
+[tool.briefcase.app.app.linux]
+requires = [
+    "toga-gtk>=0.4.0",
+    "httpx>=0.25.0",
+    "pillow>=10.0.0",
+    "numpy>=1.24.0",
+    "opencv-python>=4.8.0",
+    "onnxruntime>=1.16.0",
+    "pycryptodome>=3.19.0",
+]
+
+[tool.briefcase.app.app.linux.system.debian]
+system_requires = [
+    "libgirepository1.0-dev",
+    "libcairo2-dev",
+    "libpango1.0-dev",
+    "libwebkit2gtk-4.0-dev",
+    "gir1.2-webkit2-4.0",
+]
+
+[tool.briefcase.app.app.linux.system.rhel]
+system_requires = [
+    "gobject-introspection-devel",
+    "cairo-gobject-devel",
+    "pango-devel",
+    "webkit2gtk3-devel",
+]
+
+[tool.briefcase.app.app.linux.system.suse]
+system_requires = [
+    "gobject-introspection-devel",
+    "cairo-devel",
+    "pango-devel",
+    "webkit2gtk3-devel",
+    "typelib-1_0-WebKit2-4_0",
+]
+
+[tool.briefcase.app.app.linux.system.arch]
+system_requires = [
+    "gobject-introspection",
+    "cairo",
+    "pango",
+    "webkit2gtk",
+]
+
+[tool.briefcase.app.app.linux.appimage]
+manylinux = "manylinux_2_28"
+system_requires = [
+    "libgirepository1.0-dev",
+    "libcairo2-dev",
+    "libpango1.0-dev",
+    "libwebkit2gtk-4.0-dev",
+    "librsvg2-dev",
+]
+linuxdeploy_plugins = [
+    "gtk",
+]
+
+[tool.briefcase.app.app.linux.flatpak]
+flatpak_runtime = "org.gnome.Platform"
+flatpak_runtime_version = "45"
+flatpak_sdk = "org.gnome.Sdk"
+
+[tool.briefcase.app.app.windows]
+requires = [
+    "toga-winforms>=0.4.0",
+    "httpx>=0.25.0",
+    "pillow>=10.0.0",
+    "numpy>=1.24.0",
+    "opencv-python>=4.8.0",
+    "onnxruntime>=1.16.0",
+    "pycryptodome>=3.19.0",
+]
+
+# ===== 移动平台配置 =====
+
+[tool.briefcase.app.app.iOS]
+requires = [
+    "toga-iOS>=0.4.0",
+    "httpx>=0.25.0",
+    "pillow>=10.0.0",
+    "pycryptodome>=3.19.0",
+]
+
+[tool.briefcase.app.app.android]
+requires = [
+    "toga-android>=0.4.0",
+    "httpx>=0.25.0",
+    "pillow>=10.0.0",
+    "numpy",
+    "pycryptodome>=3.19.0",
+    # opencv-python 不支持 Android，使用 Java OpenCV 或纯 numpy 实现
+    # onnxruntime 通过 Java AAR 提供
+]
+
+# Cython 编译支持
+build_requires = [
+    "cython>=3.0.0",
+    "setuptools",
+]
+
+# Android 特定配置
+base_theme = "Theme.MaterialComponents.Light.DarkActionBar"
+
+# 添加 ONNX Runtime Android AAR 依赖
+build_gradle_dependencies = [
+    "androidx.appcompat:appcompat:1.6.1",
+    "com.google.android.material:material:1.11.0",
+    "com.microsoft.onnxruntime:onnxruntime-android:1.17.0",
+]
+
+# 权限配置
+permission."android.permission.INTERNET" = true
+permission."android.permission.ACCESS_NETWORK_STATE" = true
+
+# 只构建 arm64-v8a 架构（现代手机），减少体积
+# 如需支持旧手机，添加 "armeabi-v7a"
+# 如需支持模拟器，添加 "x86_64"
+supported_abis = ["arm64-v8a"]
+
+# ===== Web 平台配置 =====
+
+[tool.briefcase.app.app.web]
+requires = [
+    "toga-web>=0.4.0",
+]
